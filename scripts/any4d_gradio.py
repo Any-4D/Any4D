@@ -44,7 +44,6 @@ def log_data_to_rerun(image, depthmap, pose, intrinsics, pts3d, mask, base_name,
         rr.Transform3D(
             translation=pose[:3, 3],
             mat3x3=pose[:3, :3],
-            from_parent=False,
         ),
     )
     rr.log(
@@ -327,7 +326,7 @@ class Any4DProcessor:
                 }
                 
                 # Set time for animation
-                rec.set_time_seconds("stable_time", 0.2*idx)
+                rec.set_time("stable_time", duration=0.2*idx)
 
                 self.log_visualization_data(
                     rec,
@@ -496,7 +495,6 @@ class Any4DProcessor:
             rr.Transform3D(
                 translation=pose[:3, 3],
                 mat3x3=pose[:3, :3],
-                from_parent=False,
             ),
         )
         rec.log(
