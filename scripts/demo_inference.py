@@ -39,7 +39,6 @@ def log_data_to_rerun(image, depthmap, pose, intrinsics, pts3d, mask, base_name,
         rr.Transform3D(
             translation=pose[:3, 3],
             mat3x3=pose[:3, :3],
-            from_parent=False,
         ),
     )
     rr.log(
@@ -424,9 +423,9 @@ def visualize_raw_custom_data_inference_output(args, views, pred_output, img_nor
 
 def test_anymap_only_on_custom_multi_view_video_images(args, high_level_config, resolution, video_images_folder_path, use_scene_flow_type, ref_img_binary_mask_path):
     if args.viz:
+        args.url = f"rerun+http://127.0.0.1:{args.port}/proxy"
         rr.script_setup(args, f"Custom_Sample_Inference_AnyMapMultiView")
-        rr.connect_grpc(f"rerun+http://127.0.0.1:{args.port}/proxy", flush_timeout_sec=None)
-        rr.set_time_seconds("stable_time", 0)
+        rr.set_time("stable_time", duration=0)
         rr.log("pred", rr.ViewCoordinates.RDF, static=True)
 
     # Initialize the device
@@ -498,7 +497,7 @@ def test_anymap_only_on_custom_multi_view_video_images(args, high_level_config, 
         cur_pred_result["pred2"] = pred_result[f"pred{idx+1}"]
         # Visualize the results
         if args.viz:
-            rr.set_time_seconds("stable_time", 0.1*idx)
+            rr.set_time("stable_time", duration=0.1*idx)
             visualize_raw_custom_data_inference_output(
                 args, cur_views, cur_pred_result, img_norm_type=high_level_config["data_norm_type"], use_scene_flow_type=use_scene_flow_type
             )

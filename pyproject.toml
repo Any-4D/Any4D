@@ -21,7 +21,7 @@ dependencies = [
     "safetensors",
     "tensorboard",
     "tqdm",
-    "rerun-sdk>=0.23,<0.24",
+    "rerun-sdk>=0.46,<0.47",
     "torchaudio", ## Temp for AWS
     "torch~=2.6.0", ## Temp for AWS
     "torchvision", ## Temp for AWS
@@ -36,8 +36,8 @@ dependencies = [
 data = ["pandas"]
 dev = ["pre-commit", "pytest", "pytest-cov", "ruff"]
 gradio = [
-    "gradio==5.45.0",
-    "gradio_rerun",
+    "gradio>=6",
+    "gradio_rerun==0.46.1",
     "spaces"
 ]
 

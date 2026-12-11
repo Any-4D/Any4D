@@ -70,7 +70,7 @@ if __name__ == "__main__":
     # Setup Rerun if needed
     if args.viz:
         rr.script_setup(args, f"MoGe_Pred_Viz")
-        rr.set_time_seconds("stable_time", 0)
+        rr.set_time("stable_time", duration=0)
         rr.log("moge", rr.ViewCoordinates.RDF, static=True)
 
     # Load the input data

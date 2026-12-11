@@ -113,7 +113,7 @@ For quick example inference, you can run the following command:
 
 ```bash
 # Terminal 1: Start the Rerun server
-rerun serve --port 9877
+rerun --serve-web --port 9877
 
 # Terminal 2: Run Any4D demo
 python scripts/demo_inference.py --video_images_folder_path assets/stroller --viz --port 9877
@@ -146,7 +146,7 @@ python scripts/any4d_gradio.py
 We provide a demo script for interactive 4D visualization of metric reconstruction results using [Rerun](https://rerun.io/).
 ```bash
 # Terminal 1: Start the Rerun server
-rerun serve --port 9877 --web-viewer-port 9879
+rerun --serve-web --port 9877 --web-viewer-port 9879
 
 # Terminal 2: Run Any4D demo
 python scripts/demo_inference.py \
