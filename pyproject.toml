@@ -36,8 +36,8 @@ dependencies = [
 data = ["pandas"]
 dev = ["pre-commit", "pytest", "pytest-cov", "ruff"]
 gradio = [
-    "gradio==5.45.0",
-    "gradio_rerun",
+    "gradio>=6",
+    "gradio_rerun==0.46.0",
     "spaces"
 ]
 
